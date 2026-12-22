@@ -1,0 +1,942 @@
+/* Tela de configurações da plataforma (admin). Prefixo config-. Cores só por variáveis de ui/estilo.css. */
+
+.config-duas-colunas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .config-duas-colunas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.config-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.config-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 1rem;
+  min-width: 0;
+}
+
+.config-campo-com-ajuda {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.config-ajuda-campo {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+  overflow-wrap: anywhere;
+}
+
+.config-ajuda {
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+  min-width: 0;
+}
+
+.config-ajuda ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.config-erro-suave {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.85rem;
+  color: var(--cor-perigo);
+  overflow-wrap: anywhere;
+}
+
+.config-caixas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.config-grupo {
+  border: 0;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.config-grupo legend {
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.config-email {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.config-linha-teste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+  min-width: 0;
+}
+
+.config-linha-teste .campo {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+/* Logo */
+
+.config-logo-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.config-logo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.config-logo-atual {
+  flex: 0 0 auto;
+  width: 96px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+}
+
+.config-logo-atual img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: var(--raio-pequeno);
+}
+
+.config-logo-acoes {
+  flex: 1 1 200px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.config-arquivo-botao {
+  position: relative;
+  align-self: flex-start;
+  cursor: pointer;
+}
+
+.config-arquivo-entrada {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.config-arquivo-desabilitado {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Prévias da identidade */
+
+.config-previas {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.config-previa {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.config-previa-rotulo {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+}
+
+.config-previa-lateral {
+  width: 100%;
+  max-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.9rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  min-width: 0;
+}
+
+.config-previa-lateral-topo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: var(--raio-pequeno);
+  background: var(--gradiente-primario);
+  color: var(--cor-sobre-primaria);
+  min-width: 0;
+}
+
+.config-previa-logo-pequena {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: var(--cor-superficie);
+}
+
+.config-remocao-senha {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.config-previa-nome-lateral {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.config-previa-item {
+  padding: 0.45rem 0.6rem;
+  border-radius: var(--raio-pequeno);
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+}
+
+.config-previa-item-ativo {
+  background: var(--cor-primaria-suave);
+  color: var(--cor-primaria-escura);
+  font-weight: 600;
+}
+
+.config-previa-login {
+  width: 100%;
+  max-width: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  text-align: center;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra);
+  min-width: 0;
+}
+
+.config-previa-logo-grande {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.config-previa-nome-login {
+  overflow-wrap: anywhere;
+}
+
+.config-previa-slogan {
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+  overflow-wrap: anywhere;
+}
+
+.config-previa-botao {
+  display: inline-block;
+  margin-top: 0.3rem;
+  padding: 0.5rem 1.2rem;
+  border-radius: var(--raio-pequeno);
+  background: var(--gradiente-primario);
+  color: var(--cor-sobre-primaria);
+  font-weight: 600;
+  box-shadow: var(--sombra-primaria);
+}
+
+/* Cores */
+
+.config-cores {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.config-predefinidas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.config-predefinida {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.config-predefinida-ativa {
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 2px var(--cor-primaria-suave);
+}
+
+.config-predefinida-amostra {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.config-predefinida-nome {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+
+.config-cores-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 1rem;
+  min-width: 0;
+}
+
+.config-cor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.config-cor-controles {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.config-cor-seletor {
+  flex: 0 0 auto;
+  width: 52px;
+  height: 42px;
+  padding: 2px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pequeno);
+  background: var(--cor-superficie);
+  cursor: pointer;
+}
+
+.config-cor-texto {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+}
+
+.config-previa-cores {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+}
+
+.config-faixa-gradiente {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--gradiente-primario);
+}
+
+.config-previa-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.config-selo-primaria {
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--cor-primaria-suave);
+  color: var(--cor-primaria-escura);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.config-link-primaria {
+  color: var(--cor-primaria);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Atualização do sistema */
+
+.atualizacao-versoes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.atualizacao-versoes > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: baseline;
+}
+
+.atualizacao-versoes dt {
+  min-width: 9rem;
+  color: var(--cor-texto-suave);
+  font-weight: 600;
+}
+
+.atualizacao-versoes dd {
+  margin: 0;
+  flex: 1;
+}
+
+.atualizacao-data {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--cor-texto-suave);
+}
+
+.atualizacao-nota {
+  font-size: 0.86rem;
+  color: var(--cor-texto-suave);
+}
+
+.atualizacao-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.atualizacao-andamento {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-weight: 600;
+}
+
+.atualizacao-pulso {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--cor-primaria);
+  animation: atualizacao-pulsar 1.2s ease-in-out infinite;
+}
+
+@keyframes atualizacao-pulsar {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atualizacao-pulso {
+    animation: none;
+  }
+}
+
+.atualizacao-log {
+  background: var(--cor-superficie-2);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pequeno);
+  padding: 0.8rem;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.78rem;
+  max-height: 18rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.atualizacao-detalhes {
+  margin-top: 0.6rem;
+}
+
+.atualizacao-detalhes summary {
+  cursor: pointer;
+  color: var(--cor-primaria);
+  font-weight: 600;
+}
+
+.atualizacao-versoes code,
+.atualizacao .tabela code,
+.atualizacao .tabela-cartoes code {
+  background: var(--cor-primaria-suave);
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.3rem;
+  font-size: 0.84rem;
+}
+
+/* Espaço entre os cartões da aba Atualização. */
+
+.atualizacao {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.atualizacao > .aviso {
+  margin: 0;
+}
+
+/* Aba Backup: selo "Antes de atualizar" (o Selo base não tem a cor roxa). */
+
+.backup-selo-roxo {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--cor-roxo-suave);
+  color: var(--cor-roxo);
+}
+
+/* Texto que avisa o que a restauração apaga. */
+
+.backup-destaque {
+  padding: 0.75rem 1rem;
+  border-radius: var(--raio-pequeno);
+  border-left: 4px solid var(--cor-perigo);
+  background: color-mix(in srgb, var(--cor-perigo) 10%, transparent);
+  color: var(--cor-texto);
+  font-weight: 600;
+}
+
+/* Hora e quantidade de cópias lado a lado; no celular, uma embaixo da outra. */
+
+.backup-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+/* Aba Permissões: senha do gestor e regras do garçom. Empilha no celular. */
+
+.permissoes-texto-suave {
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+}
+
+.permissoes-situacao {
+  margin: 0.25rem 0 0.75rem;
+  color: var(--cor-texto);
+}
+
+.permissoes-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+
+/* ===== Configurações > Mercado: menu de seções + seção larga ===== */
+.cfg-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+.cfg-menu {
+  position: sticky;
+  top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+.cfg-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.75rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--cor-texto-suave);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.cfg-menu-item:hover {
+  background: color-mix(in srgb, var(--cor-primaria) 7%, transparent);
+  color: var(--cor-texto);
+}
+.cfg-menu-item.ativo {
+  background: color-mix(in srgb, var(--cor-primaria) 12%, transparent);
+  color: var(--cor-primaria);
+}
+.cfg-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+.cfg-secao {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 1.5rem;
+}
+.cfg-secao-cabecalho {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--cor-borda);
+}
+.cfg-secao-cabecalho h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+.cfg-secao-cabecalho p {
+  margin: 0.2rem 0 0;
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+}
+.cfg-secao-icone {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--cor-primaria) 12%, transparent);
+  color: var(--cor-primaria);
+  flex-shrink: 0;
+}
+/* Campos em duas colunas; caixas, avisos, textos e atalhos ocupam a linha inteira */
+.cfg-campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1.25rem;
+  max-width: 820px;
+}
+.cfg-campos > .caixa,
+.cfg-campos > .aviso,
+.cfg-campos > p,
+.cfg-campos > .etiq-atalhos {
+  grid-column: 1 / -1;
+}
+.cfg-campos > p {
+  margin: 0 0 0.9rem;
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+}
+.cfg-campos > .etiq-atalhos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+.cfg-rodape {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.25rem;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: 0 -6px 18px rgba(15, 23, 42, 0.08);
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+}
+@media (max-width: 899px) {
+  .cfg-layout {
+    grid-template-columns: 1fr;
+  }
+  .cfg-menu {
+    position: static;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  .cfg-menu-item {
+    white-space: nowrap;
+  }
+  .cfg-campos {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Rastreadores GPS (Configurações > Rastreadores GPS) ---------- */
+.gps {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+.gps-passos {
+  margin: 0 0 0.9rem;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  color: var(--cor-texto);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+.gps-endereco-linha {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  padding: 0.6rem 0.75rem;
+  background: var(--cor-fundo, #f1f5f9);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+.gps-endereco {
+  flex: 1 1 260px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.86rem;
+  color: var(--cor-texto);
+}
+.gps-barra {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.75rem;
+}
+.gps-tag {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.gps-identificador {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.75rem;
+  color: var(--cor-texto-suave);
+  overflow-wrap: anywhere;
+}
+.gps-bateria {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.gps-bateria .barra-nivel {
+  width: 64px;
+}
+.gps-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.gps-form-grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1rem;
+}
+.gps-largura-total {
+  grid-column: 1 / -1;
+}
+.gps-campo-com-botao {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.gps-campo-com-botao > .campo {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.gps-dica {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--cor-texto-suave);
+  line-height: 1.4;
+}
+.gps-form-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.gps-historico {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+.gps-historico-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 260px;
+  overflow-y: auto;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+.gps-historico-lista li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 1rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.86rem;
+  border-bottom: 1px solid var(--cor-borda);
+}
+.gps-historico-lista li:last-child {
+  border-bottom: none;
+}
+.gps-vazio {
+  margin: 0;
+  color: var(--cor-texto-suave);
+  text-align: center;
+  padding: 1rem;
+}
+@media (max-width: 640px) {
+  .gps-form-grade {
+    grid-template-columns: 1fr;
+  }
+  .gps-endereco-linha .botao {
+    width: 100%;
+  }
+  .gps-barra .botao {
+    width: 100%;
+  }
+  .gps-form-acoes .botao {
+    flex: 1 1 auto;
+  }
+}
+
+/* Formulário da tag: identificador com entrada e botão na mesma linha; rodapé com ativação e botões. */
+.gps-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.gps-grupo > .campo-rotulo {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--cor-texto-suave);
+}
+.gps-entrada-linha {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.gps-entrada-linha > .campo-controle {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+}
+.gps-entrada-linha > .botao {
+  flex: none;
+  height: auto;
+  min-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.gps-vinculo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem 1rem;
+  min-width: 0;
+}
+.gps-vinculo-duplo {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.gps-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--cor-borda);
+  padding-top: 0.9rem;
+}
+@media (max-width: 640px) {
+  .gps-vinculo-duplo {
+    grid-template-columns: 1fr;
+  }
+  .gps-rodape {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .gps-rodape .gps-form-acoes .botao {
+    flex: 1 1 0;
+  }
+}

@@ -1,0 +1,503 @@
+/* Padaria: receitas, produção do dia e painel do forno. Só variáveis de ui/estilo.css (funciona no tema escuro). */
+
+/* ---------- Receitas (cartões com foto, em grade-produtos) ---------- */
+
+.padaria-receita-foto {
+  position: relative;
+}
+
+/* Margem sempre no mesmo lugar: canto superior direito da foto. */
+.padaria-receita-margem {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+.padaria-receita-margem .selo {
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+  font-size: 0.75rem;
+}
+
+.padaria-receita-nome {
+  font-size: 1.05rem;
+  line-height: 1.3;
+  min-height: 2.6em; /* duas linhas: os cartões ficam alinhados */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.padaria-cartao-dados {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--cor-borda);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.padaria-cartao-dados dt {
+  font-size: 0.75rem;
+  color: var(--cor-texto-suave);
+  white-space: nowrap;
+}
+
+.padaria-cartao-dados dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.padaria-receita-tempos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.padaria-receita-tempos span {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--cor-primaria) 9%, transparent);
+  color: var(--cor-texto-suave);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.padaria-cartao-tempos {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+}
+
+.padaria-ficha {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.padaria-grade-campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem 0.9rem;
+}
+
+.padaria-subtitulo {
+  margin: 0.4rem 0 0;
+  font-size: 1rem;
+  color: var(--cor-texto);
+}
+
+.padaria-ajuda {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+}
+
+.padaria-resultados {
+  list-style: none;
+  margin: 0;
+  padding: 0.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pequeno);
+  background: var(--cor-superficie-2);
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.padaria-insumos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.padaria-insumo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto auto;
+  align-items: end;
+  gap: 0.5rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pequeno);
+  background: var(--cor-superficie-2);
+}
+
+.padaria-insumo-nome {
+  font-weight: 600;
+  align-self: center;
+}
+
+.padaria-insumo-custo {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  align-self: center;
+  white-space: nowrap;
+}
+
+.padaria-totais {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--raio-pequeno);
+  background: var(--cor-primaria-suave);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.padaria-acoes-modal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ---------- Produção do dia (kanban) ---------- */
+
+.padaria-dia {
+  align-items: center;
+}
+
+.padaria-dia-titulo {
+  font-weight: 600;
+  text-transform: capitalize;
+  color: var(--cor-texto);
+}
+
+.padaria-kanban {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  align-items: start;
+}
+
+.padaria-coluna {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0.7rem;
+  border-radius: var(--raio);
+  background: var(--cor-superficie-2);
+  border: 1px solid var(--cor-borda);
+}
+
+.padaria-coluna-titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--cor-texto);
+}
+
+.padaria-fornada {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.75rem;
+  border-radius: var(--raio-pequeno);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+}
+
+.padaria-fornada-alerta {
+  border-color: var(--cor-perigo);
+  background: #fff5f5;
+}
+
+@media (prefers-color-scheme: dark) {
+  .padaria-fornada-alerta {
+    background: #2a1313;
+  }
+}
+
+.padaria-fornada-topo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.padaria-fornada-cabeca {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.padaria-fornada-hora {
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--cor-primaria);
+}
+
+.padaria-fornada-produto {
+  font-weight: 600;
+}
+
+.padaria-fornada-quantidade {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.padaria-fornada-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.padaria-falta {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cor-perigo);
+}
+
+/* ---------- Painel do forno (tablet) ---------- */
+
+.padaria-painel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Relógio no canto do cabeçalho */
+.padaria-relogio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.1;
+}
+.padaria-relogio-data {
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+}
+.padaria-relogio-data::first-letter {
+  text-transform: uppercase;
+}
+.padaria-relogio-hora {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--cor-primaria);
+  font-variant-numeric: tabular-nums;
+}
+.padaria-relogio-hora small {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--cor-texto-suave);
+  margin-left: 2px;
+}
+
+.padaria-painel-secao {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.padaria-painel-titulo {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.padaria-painel-vazio {
+  margin: 0;
+  padding: 1.25rem;
+  border: 1px dashed var(--cor-borda);
+  border-radius: var(--raio);
+  color: var(--cor-texto-suave);
+  text-align: center;
+}
+
+.padaria-painel-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  gap: 1rem;
+}
+.padaria-painel-grade-proximas {
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+}
+
+/* Cartão de fornada no forno: foto à esquerda, tempo e ação à direita */
+.padaria-forno-cartao {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-left: 5px solid #f59e0b;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  min-width: 0;
+}
+.padaria-forno-cartao.pronto {
+  border-left-color: #16a34a;
+  background: color-mix(in srgb, #16a34a 7%, var(--cor-superficie));
+  animation: padaria-pulso 1.6s ease-in-out infinite;
+}
+@keyframes padaria-pulso {
+  0%, 100% { box-shadow: var(--sombra); }
+  50% { box-shadow: 0 0 0 4px color-mix(in srgb, #16a34a 25%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .padaria-forno-cartao.pronto { animation: none; }
+}
+
+.padaria-forno-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.padaria-forno-cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.padaria-forno-produto {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.padaria-forno-quantidade {
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+}
+.padaria-forno-selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  background: color-mix(in srgb, #f59e0b 18%, transparent);
+  color: #b45309;
+}
+.padaria-forno-selo.pronto {
+  background: color-mix(in srgb, #16a34a 18%, transparent);
+  color: #15803d;
+}
+
+.padaria-forno-tempo {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.padaria-forno-tempo-valor {
+  font-size: 2.25rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.padaria-forno-cartao.pronto .padaria-forno-tempo-valor {
+  color: #15803d;
+}
+.padaria-forno-tempo-rotulo {
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+}
+.padaria-forno-tempo.sem-tempo {
+  color: var(--cor-texto-suave);
+  font-size: 0.95rem;
+}
+.padaria-forno-acoes {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: auto;
+}
+.padaria-forno-acoes .botao {
+  min-height: 48px;
+  padding: 0 1.5rem;
+  font-size: 1rem;
+}
+
+/* Próximas fornadas: linha compacta com horário em destaque */
+.padaria-proxima-cartao {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  min-width: 0;
+}
+.padaria-proxima-cartao.alerta {
+  border-color: #dc2626;
+}
+.padaria-proxima-hora {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--cor-primaria);
+  font-variant-numeric: tabular-nums;
+  min-width: 4.2rem;
+}
+.padaria-proxima-info {
+  flex: 1;
+  min-width: 0;
+}
+.padaria-proxima-info .padaria-forno-produto {
+  font-size: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.padaria-proxima-info .padaria-forno-quantidade {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.padaria-proxima-cartao .botao {
+  flex-shrink: 0;
+}
+.padaria-proxima-cartao .padaria-falta {
+  margin: 4px 0 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema='claro']) .padaria-forno-selo { color: #fcd34d; }
+  :root:not([data-tema='claro']) .padaria-forno-selo.pronto,
+  :root:not([data-tema='claro']) .padaria-forno-cartao.pronto .padaria-forno-tempo-valor { color: #4ade80; }
+}
+:root[data-tema='escuro'] .padaria-forno-selo { color: #fcd34d; }
+:root[data-tema='escuro'] .padaria-forno-selo.pronto,
+:root[data-tema='escuro'] .padaria-forno-cartao.pronto .padaria-forno-tempo-valor { color: #4ade80; }
+
+/* Celular: cartões em uma coluna, foto menor */
+@media (max-width: 720px) {
+  .padaria-painel-grade,
+  .padaria-painel-grade-proximas {
+    grid-template-columns: 1fr;
+  }
+  .padaria-forno-cartao .foto-produto {
+    width: 72px !important;
+    height: 72px !important;
+  }
+  .padaria-forno-cabecalho {
+    flex-direction: column;
+  }
+  .padaria-forno-tempo {
+    flex-wrap: wrap;
+    gap: 0 0.4rem;
+  }
+  .padaria-forno-tempo-valor {
+    font-size: 1.5rem;
+    white-space: nowrap;
+  }
+  .padaria-relogio-hora {
+    font-size: 1.6rem;
+  }
+  .padaria-proxima-hora {
+    font-size: 1.25rem;
+    min-width: 3.4rem;
+  }
+}
