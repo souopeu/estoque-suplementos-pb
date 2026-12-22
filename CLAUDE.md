@@ -38,6 +38,10 @@ Os testes precisam do Docker ligado: eles sobem um PostgreSQL na porta 5436, só
 - Dinheiro é `Decimal` no banco e centavos inteiros na conta. Nunca some reais com vírgula.
 - O dia é o da Paraíba (`America/Fortaleza`). A validade é data, sem hora.
 
+## Telas
+
+`DESIGN.md` é o manual de estilo: cores, letras, espaços, peças e palavras. Toda tela segue o que está lá. Se faltar um valor, pergunte ao dono em vez de inventar.
+
 ## Servidor
 
 - Cada módulo é uma pasta em `server/src/modules/` com um `routes.ts`, ligada em `app.ts`. O modelo é `modules/saude`.
