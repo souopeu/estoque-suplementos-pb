@@ -1,39 +1,23 @@
-import express, { Request, Response, NextFunction, Router } from 'express';
-import cors from 'cors';
 import fs from 'fs';
 import path from 'path';
 import { Prisma } from '@prisma/client';
+import express, { type NextFunction, type Request, type Response, type Router } from 'express';
 import { HttpError } from './lib/erros';
-import { autenticar } from './lib/auth';
-import { descreverRequisicao, iniciarLimpezaDeLogs, registrarLog } from './lib/log';
-import { publicarMudanca } from './lib/eventos';
 
 interface ModuloRotas {
   publico?: Router;
-  default?: Router;
 }
 
-function carregarModulos(): { nome: string; mod: ModuloRotas }[] {
+// Cada pasta de src/modules com um routes.ts entra sozinha.
+function carregarModulos(): ModuloRotas[] {
   const dirModulos = path.join(__dirname, 'modules');
-  const pastas = fs
-    .readdirSync(dirModulos, { withFileTypes: true })
-    .filter((entrada) => entrada.isDirectory())
-    .map((entrada) => entrada.name)
-    .filter(
-      (nome) =>
-        fs.existsSync(path.join(dirModulos, nome, 'routes.ts')) ||
-        fs.existsSync(path.join(dirModulos, nome, 'routes.js'))
-    )
-    .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
-
-  return pastas.map((nome) => {
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
-    const mod = require(path.join(dirModulos, nome, 'routes')) as ModuloRotas;
-    return { nome, mod };
-  });
+  return fs
+    .readdirSync(dirModulos)
+    .sort()
+    .map((nome) => require(path.join(dirModulos, nome, 'routes')) as ModuloRotas);
 }
 
-function tratarErro(e: unknown, req: Request, res: Response, _next: NextFunction): void {
+export function tratarErro(e: unknown, req: Request, res: Response, _next: NextFunction): void {
   if (e instanceof HttpError) {
     res.status(e.status).json({ erro: e.message, detalhes: e.detalhes });
     return;
@@ -60,124 +44,18 @@ function tratarErro(e: unknown, req: Request, res: Response, _next: NextFunction
   res.status(500).json({ erro: 'Erro interno' });
 }
 
-// Registra toda requisição autenticada sob /api ao terminar a resposta (sem atrasá-la).
-function registrarAtividade(req: Request, res: Response, next: NextFunction): void {
-  const inicio = Date.now();
-  // Capturados antes da resposta: dentro de 'finish' o req.path pode já não ter o prefixo /api.
-  const caminho = req.originalUrl.split('?')[0];
-  const metodo = req.method;
-  res.on('finish', () => {
-    try {
-      if (!caminho.startsWith('/api/') || !req.usuario || metodo === 'OPTIONS') {
-        return;
-      }
-      if (
-        caminho === '/api/saude' ||
-        caminho === '/api/logs' ||
-        caminho.startsWith('/api/logs/') ||
-        caminho === '/api/auth/login' ||
-        caminho === '/api/auth/sair' ||
-        caminho === '/api/notificacoes' ||
-        caminho === '/api/chamados' ||
-        (metodo === 'GET' && caminho.startsWith('/api/pagamentos/'))
-      ) {
-        return;
-      }
-      const descricao = descreverRequisicao(metodo, caminho);
-      const navegador = req.get('user-agent');
-      registrarLog({
-        usuarioId: req.usuario.id,
-        perfil: req.usuario.perfil,
-        tipo: descricao.tipo,
-        modulo: descricao.modulo,
-        descricao: descricao.descricao,
-        metodo,
-        caminho,
-        status: res.statusCode,
-        duracaoMs: Date.now() - inicio,
-        ip: req.ip ?? null,
-        navegador: navegador ? navegador.slice(0, 200) : null,
-      });
-    } catch (erro) {
-      console.error('Falha ao montar log de atividade:', erro instanceof Error ? erro.message : erro);
-    }
-  });
-  next();
-}
-
-const METODOS_DE_MUDANCA = ['POST', 'PUT', 'PATCH', 'DELETE'];
-
-// Avisa os ouvintes de eventos quando uma mudança bem-sucedida é gravada pela API (depois da resposta).
-// Os ouvintes só precisam saber a situação nova de um pedido e o tipo do pedido de delivery.
-// O corpo inteiro NUNCA é repassado: ele pode trazer senhas (troca de senha, cadastro de usuário) e dados de clientes.
-function corpoParaOuvintes(corpo: unknown): { status?: string; tipo?: string } {
-  if (typeof corpo !== 'object' || corpo === null) return {};
-  const { status, tipo } = corpo as { status?: unknown; tipo?: unknown };
-  return {
-    ...(typeof status === 'string' ? { status } : {}),
-    ...(typeof tipo === 'string' ? { tipo } : {}),
-  };
-}
-
-function avisarMudancas(req: Request, res: Response, next: NextFunction): void {
-  // Capturados antes da resposta, pelo mesmo motivo de registrarAtividade.
-  const caminho = req.originalUrl.split('?')[0];
-  const metodo = req.method;
-  res.on('finish', () => {
-    try {
-      if (!caminho.startsWith('/api/') || !METODOS_DE_MUDANCA.includes(metodo) || res.statusCode >= 400) {
-        return;
-      }
-      if (
-        caminho.startsWith('/api/auth/') ||
-        caminho.startsWith('/api/logs') ||
-        caminho.startsWith('/api/push/')
-      ) {
-        return;
-      }
-      publicarMudanca({
-        metodo,
-        caminho,
-        modulo: caminho.slice('/api/'.length).split('/')[0],
-        status: res.statusCode,
-        corpo: corpoParaOuvintes(req.body),
-        usuarioId: req.usuario?.id ?? null,
-        perfil: req.usuario?.perfil ?? null,
-      });
-    } catch (erro) {
-      console.error('Falha ao publicar mudança:', erro instanceof Error ? erro.message : erro);
-    }
-  });
-  next();
-}
-
 export function criarApp() {
   const app = express();
   app.set('trust proxy', 1);
-  app.use(cors());
   app.use(express.json({ limit: '1mb' }));
-  app.use(registrarAtividade);
-  app.use(avisarMudancas);
-  iniciarLimpezaDeLogs();
 
-  const modulos = carregarModulos();
-
-  // Primeiro todas as rotas públicas, depois as autenticadas.
-  for (const { mod } of modulos) {
-    if (mod.publico) {
-      app.use('/api', mod.publico);
-    }
-  }
-  for (const { mod } of modulos) {
-    if (mod.default) {
-      app.use('/api', autenticar, mod.default);
-    }
+  for (const { publico } of carregarModulos()) {
+    if (publico) app.use('/api', publico);
   }
 
   app.use((_req, res) => {
     res.status(404).json({ erro: 'Rota não encontrada' });
   });
-
   app.use(tratarErro);
 
   return app;

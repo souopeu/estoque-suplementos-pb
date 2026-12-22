@@ -1,0 +1,19 @@
+{
+  "name": "estoque-suplementos-pb",
+  "version": "0.1.0",
+  "description": "Estoque, venda e caixa da loja Suplementos Naturais PB",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": ["server", "client"],
+  "scripts": {
+    "tipos": "tsc -p server && tsc -p client",
+    "test": "npm test -w server",
+    "build": "npm run build -w client"
+  },
+  "devDependencies": {
+    "typescript": "5.6.3"
+  }
+}

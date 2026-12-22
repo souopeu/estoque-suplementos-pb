@@ -9,5 +9,5 @@
     "resolveJsonModule": true,
     "noEmit": true
   },
-  "include": ["src", "prisma"]
+  "include": ["src", "tests"]
 }

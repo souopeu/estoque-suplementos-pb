@@ -1,10 +1,15 @@
 node_modules/
 dist/
 .env
-.env.local
+.env.*
+!.env.example
 *.log
 .DS_Store
 .claude/
 .vscode/
-CLAUDE.md
-backups/
+
+# Nada da loja vai para o repositório público: documentos internos, planilhas e cópias do banco.
+docs/
+*.xlsx
+*.csv
+*.dump
