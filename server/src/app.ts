@@ -1,21 +1,7 @@
-import fs from 'fs';
-import path from 'path';
 import { Prisma } from '@prisma/client';
-import express, { type NextFunction, type Request, type Response, type Router } from 'express';
+import express, { type NextFunction, type Request, type Response } from 'express';
 import { HttpError } from './lib/erros';
-
-interface ModuloRotas {
-  publico?: Router;
-}
-
-// Cada pasta de src/modules com um routes.ts entra sozinha.
-function carregarModulos(): ModuloRotas[] {
-  const dirModulos = path.join(__dirname, 'modules');
-  return fs
-    .readdirSync(dirModulos)
-    .sort()
-    .map((nome) => require(path.join(dirModulos, nome, 'routes')) as ModuloRotas);
-}
+import { publico as saude } from './modules/saude/routes';
 
 export function tratarErro(e: unknown, req: Request, res: Response, _next: NextFunction): void {
   if (e instanceof HttpError) {
@@ -49,9 +35,7 @@ export function criarApp() {
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '1mb' }));
 
-  for (const { publico } of carregarModulos()) {
-    if (publico) app.use('/api', publico);
-  }
+  app.use('/api', saude);
 
   app.use((_req, res) => {
     res.status(404).json({ erro: 'Rota não encontrada' });
