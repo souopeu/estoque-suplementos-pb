@@ -4,7 +4,7 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "start": "tsx src/server.ts",
-    "test": "node --import tsx --test 'tests/*.test.ts'",
+    "test": "sh tests/rodar.sh",
     "postinstall": "prisma generate"
   },
   "dependencies": {

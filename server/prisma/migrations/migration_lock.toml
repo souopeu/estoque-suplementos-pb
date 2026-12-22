@@ -1,0 +1,2 @@
+# Não editar: o Prisma confere que as migrações são deste tipo de banco.
+provider = "postgresql"
