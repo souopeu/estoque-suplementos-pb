@@ -1,5 +1,5 @@
 #!/bin/sh
-# npm test            roda tudo
+# npm test            roda tudo e exige 80% de cobertura
 # npm test -- banco   roda só tests/banco.test.ts
 #
 # Cada arquivo de teste copia o banco "modelo", montado aqui pelas migrações de verdade.
@@ -18,4 +18,10 @@ prisma migrate diff --exit-code --from-url "$modelo" --to-schema-datamodel prism
   { echo 'O schema.prisma e as migrações não dizem a mesma coisa.'; exit 1; }
 docker compose exec -T banco psql -qU dono -c 'ALTER ROLE app LOGIN' postgres
 
-exec node --import tsx --test "tests/${1:-*}.test.ts"
+if [ -n "$1" ]; then
+  exec node --import tsx --test "tests/$1.test.ts"
+fi
+exec node --import tsx --test \
+  --experimental-test-coverage --test-coverage-include='src/**' \
+  --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80 \
+  'tests/*.test.ts'

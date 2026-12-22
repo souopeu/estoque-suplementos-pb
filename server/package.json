@@ -2,7 +2,7 @@
   "name": "estoque-server",
   "private": true,
   "scripts": {
-    "dev": "tsx watch src/server.ts",
+    "dev": "PORT=3080 tsx watch src/server.ts",
     "start": "tsx src/server.ts",
     "test": "sh tests/rodar.sh",
     "postinstall": "prisma generate"

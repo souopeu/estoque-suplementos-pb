@@ -12,7 +12,7 @@ export default function App() {
   return (
     <main>
       <h1>Estoque Suplementos Naturais PB</h1>
-      <p role="status">{servidor}</p>
+      <output>{servidor}</output>
     </main>
   );
 }
