@@ -8,7 +8,7 @@ const Recado = createContext<(texto: string) => void>(() => {});
 /** Confirma o que já mudou na tela: `recado('Entraram 12.')`. O que pede decisão é `Aviso`. */
 export const useRecado = () => useContext(Recado);
 
-/** Fica em volta do sistema inteiro, uma vez. */
+/** Fica em volta de tudo que uma pessoa vê depois de entrar, uma vez. */
 export function ComRecado({ children }: { children: ReactNode }) {
   const [recado, setRecado] = useState<{ texto: string }>();
   const mostrar = useCallback((texto: string) => setRecado({ texto }), []);

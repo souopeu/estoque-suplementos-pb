@@ -10,6 +10,7 @@ dist/
 
 # Nada da loja vai para o repositório público: documentos internos, planilhas e cópias do banco.
 docs/
+loja/
 *.xlsx
 *.csv
 *.dump

@@ -11,9 +11,20 @@
 
 .estrutura > main {
   position: relative;
+  display: grid;
   grid-area: 2 / 2;
+  grid-template-columns: minmax(0, 1fr);
+  /* Sem isto, o bloco de uma lista comprida encolhe para caber e esconde as últimas linhas. */
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: var(--e4);
   overflow: auto;
   scroll-padding: var(--e2);
+}
+
+/* Recebe o foco ao trocar de tela, mas não é coisa de tocar. */
+.estrutura > main:focus {
+  outline: none;
 }
 
 .menu {
@@ -90,6 +101,7 @@
 
   .estrutura > main {
     grid-area: 3 / 1;
+    gap: var(--e3);
   }
 
   .estrutura > .barra {

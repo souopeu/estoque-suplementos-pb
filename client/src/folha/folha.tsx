@@ -10,10 +10,12 @@ import { Passo } from '../pecas/passo';
 import { Produto } from '../pecas/produto';
 import { useRecado } from '../pecas/recado';
 import { type Coluna, Tabela } from '../pecas/tabela';
+import { Topo } from '../pecas/topo';
 import { ABAS, DIAS, type Exemplo, FILTROS, MOTIVOS, PRODUTOS } from './exemplos';
 import './folha.css';
 import logo from './logo.svg';
 import { NovaPessoa } from './nova-pessoa';
+import { Pergunta } from './pergunta';
 import { Estado, Peca } from './quadros';
 
 /** Todas as peças, com todos os estados. Só existe no modo de desenvolvimento: /pecas.html */
@@ -34,11 +36,18 @@ export function Folha() {
   return (
     <Estrutura logo={logo} loja="Nome da loja" pessoa="Ana" aoTrocarPessoa={() => {}} atual={`/${endereco.split('/')[1]}`} pendencias={3}>
       <div className="folha">
-        <h1>Peças das telas</h1>
+        <Topo titulo="Peças das telas">
+          <span className="etiqueta">tudo de exemplo</span>
+        </Topo>
         <Botoes />
         <Campos />
         <Avisos />
         <Janelas />
+        <Peca nome="Pergunta no lugar" origem="do desenho aprovado: a troca de senha da tela Equipe" solta>
+          <Estado nome="abrir, falhar e gravar">
+            <Pergunta />
+          </Estado>
+        </Peca>
         <Listas />
         <Tabelas />
         <Escolhas />

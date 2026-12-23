@@ -1,0 +1,24 @@
+.porta {
+  display: grid;
+  grid-template-columns: min(100%, var(--coluna-ficha) + 2 * var(--e4));
+  place-content: center;
+  gap: var(--e5);
+  min-height: 100dvh;
+  background: var(--cor-menu);
+}
+
+.porta > img {
+  height: calc(3 * var(--controle));
+  margin: 0 auto;
+}
+
+.porta > p {
+  color: var(--cor-menu-texto);
+  text-align: center;
+}
+
+.porta > .bloco {
+  border: 0;
+  border-bottom: var(--e2) solid var(--cor-madeira);
+  border-radius: var(--canto-g) var(--canto-g) 0 0;
+}

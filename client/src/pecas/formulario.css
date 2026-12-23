@@ -1,0 +1,10 @@
+.formulario {
+  display: grid;
+  gap: var(--e3);
+}
+
+.formulario.embutido {
+  padding: var(--e4);
+  border-radius: var(--canto-g);
+  background: var(--cor-principal-suave);
+}

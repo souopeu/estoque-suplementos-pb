@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect, useRef } from 'react';
 import { SemInternet } from './sem-internet';
 import './estrutura.css';
 
@@ -6,7 +6,7 @@ const INICIO = { texto: 'Início', href: '/' };
 const VENDER = { texto: 'Vender', href: '/vender' };
 const ESTOQUE = { texto: 'Estoque', href: '/estoque' };
 const CAIXA = { texto: 'Caixa', href: '/caixa' };
-const MENU = [
+export const MENU = [
   INICIO,
   VENDER,
   ESTOQUE,
@@ -32,6 +32,10 @@ type Props = {
 
 /** O que fica em volta de toda tela: menu ao lado no computador, barra embaixo no celular. */
 export function Estrutura({ logo, loja, pessoa, aoTrocarPessoa, atual, pendencias, children }: Props) {
+  const tela = useRef<HTMLElement>(null);
+  // Ao trocar de tela, o Tab e o leitor de tela começam pelo que é novo, e não pelo menu.
+  useEffect(() => tela.current!.focus(), [atual]);
+
   const item = ({ texto, href }: typeof MAIS, escolhido = href === atual) => (
     <a key={href} href={href} aria-current={escolhido ? 'page' : undefined}>
       {texto}
@@ -57,7 +61,9 @@ export function Estrutura({ logo, loja, pessoa, aoTrocarPessoa, atual, pendencia
           </button>
         </div>
       </header>
-      <main>{children}</main>
+      <main key={atual} ref={tela} tabIndex={-1}>
+        {children}
+      </main>
       <nav className="barra" aria-label="Menu do celular">
         {BARRA.map((tela) => item(tela))}
         {item(

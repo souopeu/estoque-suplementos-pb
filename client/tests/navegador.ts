@@ -1,3 +1,4 @@
+import { basename } from 'node:path';
 import { type TestContext, after } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { type Page, chromium } from 'playwright-core';
@@ -10,7 +11,8 @@ import { acharDefeitos } from './defeitos.ts';
  */
 const vite = await createServer({
   root: fileURLToPath(new URL('..', import.meta.url)),
-  cacheDir: 'node_modules/.vite-teste',
+  // Um lugar para cada arquivo de teste: eles rodam ao mesmo tempo.
+  cacheDir: `node_modules/.vite-teste/${basename(process.argv[1])}`,
   logLevel: 'error',
   server: { port: 0, hmr: false },
 });
@@ -22,22 +24,33 @@ after(async () => {
 });
 
 const CELULAR = 1020;
+/** Folga para computador ocupado. Quando tudo vai bem, ninguém espera por ela. */
+const ESPERA = 15_000;
 
-/** Uma página nova, que fecha com o teste e reprova se o navegador reclamar de algo. */
-export async function abrir(t: TestContext, caminho: string, largura = 1366, altura = 768): Promise<Page> {
+/** Uma página nova, que fecha com o teste e reprova se o navegador reclamar de algo. Com `cookie`, a pessoa já entrou. */
+export async function abrir(t: TestContext, caminho: string, largura = 1366, altura = 768, cookie?: string): Promise<Page> {
+  const site = vite.resolvedUrls!.local[0];
   const celular = largura <= CELULAR;
   const contexto = await chrome.newContext({ viewport: { width: largura, height: altura }, isMobile: celular, hasTouch: celular, locale: 'pt-BR', reducedMotion: 'reduce' });
   // O tsx, que roda `npm test`, põe __name nas funções mandadas para a página, e lá ele não existe.
   await contexto.addInitScript('globalThis.__name = (funcao) => funcao');
+  if (cookie) {
+    const [name, value] = cookie.split('=');
+    // O Chrome só deixa pôr um cookie protegido por endereço https, e em localhost ele vale também para o http.
+    await contexto.addCookies([{ name, value, url: site.replace('http:', 'https:'), httpOnly: true, secure: true, sameSite: 'Strict' }]);
+  }
   const page = await contexto.newPage();
-  page.setDefaultTimeout(5000);
+  page.setDefaultTimeout(ESPERA);
   const reclamacoes: string[] = [];
   page.on('pageerror', (erro) => reclamacoes.push(erro.message));
   page.on('console', (linha) => {
-    if (linha.type() === 'error' || linha.type() === 'warning') reclamacoes.push(linha.text());
+    // Senha errada e queda da internet fazem parte do uso. Erro do servidor, não.
+    const { url } = linha.location();
+    const esperado = url.includes('/api/') && !linha.text().includes('status of 5');
+    if (['error', 'warning'].includes(linha.type()) && !esperado) reclamacoes.push(`${linha.text()} ${url}`);
   });
   await page.coverage.startJSCoverage({ resetOnNavigation: false });
-  await page.goto(new URL(caminho, vite.resolvedUrls!.local[0]).href);
+  await page.goto(new URL(caminho, site).href);
   t.after(async () => {
     juntarCobertura(await page.coverage.stopJSCoverage());
     await contexto.close();

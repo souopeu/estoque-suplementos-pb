@@ -1,19 +1,15 @@
-import { type ReactNode, useEffect, useId, useLayoutEffect, useRef } from 'react';
-import { flushSync } from 'react-dom';
-import { Botao } from './botao';
+import { type ComponentProps, useId, useLayoutEffect, useRef } from 'react';
+import { Formulario } from './formulario';
 import './janela.css';
 
-type Props = {
+type Props = Pick<ComponentProps<typeof Formulario>, 'aoGravar' | 'gravando' | 'erro' | 'children'> & {
   titulo: string;
   /** Esc e "Desistir". Quem abriu tira a janela da tela. */
   aoFechar: () => void;
-  aoGravar: () => void;
-  gravando: boolean;
-  children: ReactNode;
 };
 
 /** Só para cadastrar o que ainda não tem lugar na tela. Existe enquanto está aberta. */
-export function Janela({ titulo, aoFechar, aoGravar, gravando, children }: Props) {
+export function Janela({ titulo, children, ...formulario }: Props) {
   const janela = useRef<HTMLDialogElement>(null);
   const idDoTitulo = useId();
 
@@ -23,31 +19,12 @@ export function Janela({ titulo, aoFechar, aoGravar, gravando, children }: Props
     return () => aberta.close(); // devolve o foco para o botão que abriu
   }, []);
 
-  const irParaOErro = () => janela.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
-  // O erro que vem do servidor chega quando para de gravar.
-  useEffect(irParaOErro, [gravando]);
-
   return (
-    <dialog ref={janela} className="janela" aria-labelledby={idDoTitulo} onClose={aoFechar}>
-      <form
-        noValidate
-        onSubmit={(envio) => {
-          envio.preventDefault();
-          flushSync(aoGravar);
-          irParaOErro();
-        }}
-      >
+    <dialog ref={janela} className="janela" aria-labelledby={idDoTitulo} onClose={formulario.aoFechar}>
+      <Formulario {...formulario}>
         <h2 id={idDoTitulo}>{titulo}</h2>
         {children}
-        <div className="botoes">
-          <Botao type="submit" gravando={gravando}>
-            Gravar
-          </Botao>
-          <Botao tipo="contorno" onClick={aoFechar}>
-            Desistir
-          </Botao>
-        </div>
-      </form>
+      </Formulario>
     </dialog>
   );
 }

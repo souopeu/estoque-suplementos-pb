@@ -7,7 +7,8 @@ export default defineConfig({
     port: 5180,
     strictPort: true,
     proxy: {
-      '/api': 'http://127.0.0.1:3080',
+      // Os testes ligam o próprio servidor.
+      '/api': process.env.API ?? 'http://127.0.0.1:3080',
     },
   },
 });

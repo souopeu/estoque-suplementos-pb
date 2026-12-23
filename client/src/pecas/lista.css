@@ -18,8 +18,21 @@
   flex: 1;
 }
 
+.lista > li > :first-child > small {
+  display: block;
+}
+
 .lista .carregando {
   margin-right: auto;
+}
+
+/* O que a linha abre: vai depois da direita e ocupa a largura toda. */
+.lista > li:has(> .embaixo) {
+  flex-wrap: wrap;
+}
+
+.lista .embaixo {
+  flex-basis: 100%;
 }
 
 /* Divide a lista: "Vencidos", "Até 30 dias". Vai antes de cada `Lista`, dentro do bloco. */

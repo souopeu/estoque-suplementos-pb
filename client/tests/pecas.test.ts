@@ -152,6 +152,32 @@ test('a janela prende o foco, e só Esc e Desistir fecham', async (t) => {
   }
 });
 
+test('a pergunta abre no lugar, guarda o que foi digitado se falhar, e só some quando grava ou a pessoa desiste', async (t) => {
+  for (const largura of [COMPUTADOR, CELULAR]) {
+    const page = await abrir(t, 'pecas.html', largura);
+    const quadro = peca(page, 'Pergunta no lugar');
+    const quemAbriu = quadro.getByRole('button', { name: 'Corrigir' });
+    const campo = quadro.getByLabel('Quantidade certa');
+    await quemAbriu.click();
+    assert.ok(await temFoco(campo), 'o cursor não foi para o campo');
+    const [linha, pergunta] = [await caixa(quadro.getByRole('listitem')), await caixa(quadro.locator('form'))];
+    assert.equal(pergunta.x - linha.x, linha.x + linha.width - pergunta.x - pergunta.width, 'a pergunta não ocupa a linha inteira');
+
+    await page.keyboard.press('Escape');
+    assert.equal(await campo.count(), 0, 'Esc não fechou');
+    assert.ok(await temFoco(quemAbriu), 'o foco não voltou para quem abriu');
+
+    await quemAbriu.click();
+    await campo.fill('9');
+    await page.keyboard.press('Enter');
+    await quadro.getByRole('alert').waitFor();
+    assert.equal(await campo.inputValue(), '9');
+    await page.keyboard.press('Enter');
+    await page.getByText('Agora são 9.').waitFor();
+    assert.equal(await campo.count(), 0);
+  }
+});
+
 test('o recado aparece embaixo e some em 5 segundos', async (t) => {
   const page = await abrir(t, 'pecas.html', CELULAR);
   await page.clock.install();
