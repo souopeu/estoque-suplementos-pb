@@ -40,7 +40,11 @@ Os testes precisam do Docker ligado: eles sobem um PostgreSQL na porta 5436, só
 
 ## Telas
 
-`DESIGN.md` é o manual de estilo: cores, letras, espaços, peças e palavras. Toda tela segue o que está lá. Se faltar um valor, pergunte ao dono em vez de inventar.
+`DESIGN.md` é o manual de estilo: cores, letras, espaços, peças e palavras. Toda tela segue o que está lá.
+
+- Os valores do manual ficam em `client/src/estilo/tokens.css`. Na tela, use sempre o nome: `var(--cor-principal)`, `font: var(--letra-texto)`.
+- `npm test -- tokens` compara os dois e reprova cor, tamanho ou tempo escrito direto na tela. Ele não precisa do Docker.
+- Se faltar um valor, pergunte ao dono em vez de inventar.
 
 ## Servidor
 

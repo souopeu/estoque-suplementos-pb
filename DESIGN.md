@@ -92,8 +92,9 @@ spacing:
   coluna-ficha: 348px
   coluna-resumo: 300px
   coluna-estreita: 520px
-  quebra-celular: 820px
-  quebra-colunas: 1080px
+  quebra-celular: 1020px
+  quebra-colunas: 1180px
+  quebra-tabela: 1360px
   sm:
     margem-tela: 16px
     margem-bloco: 16px
@@ -334,7 +335,7 @@ As medidas e o comportamento das peças seguem o Mística, da Telefónica. As co
 - `valor` é o número que se lê de longe: quanto receber e o troco da venda gravada. `total` é a soma de um bloco e o troco que aparece enquanto a pessoa digita. `preco` acompanha cada produto na venda e nas listas do celular.
 - `titulo-tela` aparece uma vez por tela, `titulo-bloco` no alto de cada bloco e `titulo-grupo` nas divisões dentro dele.
 - `nome-produto` é o nome no cartão da venda. Em tabela e lista, nome e valor usam `texto-forte`.
-- O grupo `sm` traz os tamanhos do celular; o que não aparece nele não muda.
+- O grupo `sm` traz as medidas de uma tela de 360 px. Até 1440 px, letra e margem crescem aos poucos, do valor dele ao do computador. O que não aparece nele não muda.
 - Os algarismos têm todos a mesma largura, para as colunas de valores alinharem.
 - No celular, nenhum campo usa letra menor que `campo`: abaixo de 16 px o iPhone aproxima a tela sozinho.
 - Nada fica menor que `detalhe`.
@@ -346,12 +347,13 @@ As medidas e o comportamento das peças seguem o Mística, da Telefónica. As co
 - `margem-tela` contorna a tela inteira.
 - No computador, o menu (`menu-lateral`) fica à esquerda, a lista no meio e o bloco da ação à direita, sem trocar de tela: `coluna-venda`, `coluna-ficha` ou `coluna-resumo`.
 - Até `quebra-colunas` de largura, a coluna da direita desce para baixo da lista. A da venda continua ao lado, com a medida do grupo `md`.
+- De `quebra-colunas` a `quebra-tabela`, a lista do Estoque esconde Custo e Lucro, para a ficha caber ao lado. O custo continua na ficha.
 - Até `quebra-celular`, uma coluna só e uma barra embaixo com Início, Vender, Estoque, Caixa e Mais. Lista e detalhe se alternam no mesmo lugar, com "Voltar para a lista".
 - No celular, o botão principal da venda e da contagem fica preso embaixo, sempre à vista, e nunca cobre o campo que a pessoa está preenchendo. Enquanto ela escolhe os produtos, o total e "Receber" dividem uma linha.
 - No celular, a tabela vira lista: nome à esquerda; à direita, o valor principal em cima e o segundo embaixo, com a unidade em palavra ("10 na loja").
 - Filtros quebram a linha. Só as marcas da contagem rolam de lado, com a escolhida inteira à vista. As abas cabem sem rolar.
 - Botão, campo e passo têm `alvo` ou mais de altura. Nada que se toca tem menos de `alvo-minimo`.
-- Toda tela é conferida em 1366, 390 e 360 px de largura.
+- Toda tela é vista em 1366, 390 e 360 px de largura, e nada pode cortar nem encostar entre 360 e 1920 px, com e sem a barra de rolagem do Windows.
 
 ## Profundidade
 

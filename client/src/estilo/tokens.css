@@ -1,0 +1,121 @@
+/*
+ * Cores, letras e espaços do DESIGN.md. Só este arquivo tem valor escrito à mão:
+ * as telas usam os nomes, e `npm test -- tokens` reprova o resto.
+ *
+ * Quem tem clamp() cresce aos poucos entre 360 e 1440 px de largura de tela.
+ * A conta é a do utopia.fyi/clamp/calculator.
+ */
+
+/* Só os sinais do português, tirados da versão 9.000 oficial. Licença em licencas/montserrat.txt. */
+@font-face {
+  font-family: Montserrat;
+  src: url('./montserrat-700.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --cor-principal: #1B4D2F;
+  --cor-principal-forte: #143D25;
+  --cor-principal-suave: #DCEBDD;
+  --cor-menu: #143D25;
+  --cor-menu-passar: #1F5233;
+  --cor-menu-texto: #D5E5D9;
+  --cor-destaque: #8CCB55;
+  --cor-sobre-destaque: #12301D;
+  --cor-madeira: #A9794B;
+  --cor-fundo: #F2F5F0;
+  --cor-papel: #FFFFFF;
+  --cor-passar: #F8FAF7;
+  --cor-cobertura: #1F2A2499;
+  --cor-texto: #1F2A24;
+  --cor-texto-fraco: #5A655E;
+  --cor-desligado: #6E7C72;
+  --cor-linha: #D5DDD6;
+  --cor-borda: #7C8C81;
+  --cor-atencao: #6F4A00;
+  --cor-atencao-fundo: #FFF4C2;
+  --cor-perigo: #9E261B;
+  --cor-perigo-fundo: #FBE7E3;
+  --cor-perigo-borda: #D9A29A;
+
+  --familia-titulo: Montserrat, system-ui, sans-serif;
+  --familia-texto: system-ui, sans-serif;
+
+  --tamanho-1: clamp(0.8125rem, 0.7917rem + 0.0926vw, 0.875rem); /* 13 a 14 px */
+  --tamanho-2: clamp(0.875rem, 0.8333rem + 0.1852vw, 1rem); /* 14 a 16 */
+  --tamanho-3: clamp(1rem, 0.9583rem + 0.1852vw, 1.125rem); /* 16 a 18 */
+  --tamanho-4: clamp(1.125rem, 1.0833rem + 0.1852vw, 1.25rem); /* 18 a 20 */
+  --tamanho-5: clamp(1.5rem, 1.4167rem + 0.3704vw, 1.75rem); /* 24 a 28 */
+  --tamanho-6: clamp(2.5rem, 2.3333rem + 0.7407vw, 3rem); /* 40 a 48 */
+  --tamanho-aba: clamp(0.875rem, 0.7917rem + 0.3704vw, 1.125rem); /* 14 a 18 */
+  --tamanho-titulo-tela: clamp(1.125rem, 0.9167rem + 0.9259vw, 1.75rem); /* 18 a 28 */
+
+  /* Usar com `font:` */
+  --letra-valor: 700 var(--tamanho-6)/1 var(--familia-titulo);
+  --letra-titulo-tela: 700 var(--tamanho-titulo-tela)/1.15 var(--familia-titulo);
+  --letra-total: 700 var(--tamanho-5)/1 var(--familia-titulo);
+  --letra-titulo-bloco: 700 var(--tamanho-3)/1.45 var(--familia-titulo);
+  --letra-titulo-grupo: 700 var(--tamanho-2)/1.45 var(--familia-titulo);
+  --letra-preco: 700 var(--tamanho-3)/1.45 var(--familia-titulo);
+  --letra-busca: 500 var(--tamanho-4)/1.45 var(--familia-texto);
+  --letra-campo-forte: 700 var(--tamanho-4)/1.45 var(--familia-texto);
+  --letra-campo: 400 var(--tamanho-3)/1.45 var(--familia-texto);
+  --letra-nome-produto: 700 var(--tamanho-3)/1.2 var(--familia-texto);
+  --letra-botao-grande: 600 var(--tamanho-3)/1.45 var(--familia-texto);
+  --letra-aba: 600 var(--tamanho-aba)/1.45 var(--familia-texto);
+  --letra-texto: 400 var(--tamanho-2)/1.45 var(--familia-texto);
+  --letra-texto-forte: 700 var(--tamanho-2)/1.45 var(--familia-texto);
+  --letra-rotulo: 600 var(--tamanho-2)/1.45 var(--familia-texto);
+  --letra-detalhe: 400 var(--tamanho-1)/1.45 var(--familia-texto);
+  --letra-detalhe-forte: 600 var(--tamanho-1)/1.45 var(--familia-texto);
+  --entreletra-valor: -0.02em;
+  --entreletra-titulo: -0.01em;
+
+  --canto-p: 0.5rem;
+  --canto-m: 0.75rem;
+  --canto-g: 1rem;
+  --canto-gg: 1.5rem;
+  --canto-botao: 2rem;
+  --canto-cheio: 999px;
+
+  --e1: 0.25rem;
+  --e2: 0.5rem;
+  --e3: 0.75rem;
+  --e4: 1rem;
+  --e5: 1.5rem;
+  --margem-tela: clamp(1rem, 0.8333rem + 0.7407vw, 1.5rem); /* 16 a 24 */
+  --margem-bloco: clamp(1rem, 0.8333rem + 0.7407vw, 1.5rem); /* 16 a 24 */
+
+  --alvo-minimo: 1.5rem;
+  --alvo: 2.75rem;
+  --controle-baixo: 2.5rem;
+  --controle: 3rem;
+  --controle-grande: 3.5rem;
+  --controle-maior: clamp(3.5rem, 3.3333rem + 0.7407vw, 4rem); /* 56 a 64 */
+  --botao-minimo: clamp(5rem, 4.5rem + 2.2222vw, 6.5rem); /* 80 a 104 */
+
+  --traco: 1px;
+  --traco-forte: 2px;
+  --traco-foco: 3px;
+
+  --menu-lateral: 12.75rem;
+  --coluna-venda: 23.25rem;
+  --coluna-ficha: 21.75rem;
+  --coluna-resumo: 18.75rem;
+  --coluna-estreita: 32.5rem;
+
+  --troca-de-estado: 100ms ease-in-out;
+}
+
+@media (max-width: 1180px) {
+  :root {
+    --coluna-venda: 20rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --troca-de-estado: 0s;
+  }
+}

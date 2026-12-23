@@ -29,4 +29,6 @@ As regras que nunca podem falhar ficam no próprio banco: o estoque é a soma do
 
 O projeto partiu do [Sistema Mercado](https://github.com/marco3079/sistema-mercado), versão `63e9809`, que é livre pela [licença MIT](licencas/sistema-mercado.txt). O primeiro commit é essa versão, sem mudança.
 
+Os títulos e preços usam a letra [Montserrat](https://github.com/JulietaUla/Montserrat), livre pela [licença OFL](licencas/montserrat.txt).
+
 O que foi escrito depois não tem licença aberta: pode ser lido aqui, mas não copiado, vendido nem usado em outro sistema sem autorização.

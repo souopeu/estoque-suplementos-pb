@@ -1,0 +1,45 @@
+/* O que vale para toda tela. */
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  margin: 0;
+  /* `font:` apaga esta linha em cada peça, por isso o !important. */
+  font-variant-numeric: tabular-nums !important;
+}
+
+body {
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font: var(--letra-texto);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: var(--entreletra-titulo);
+  text-wrap: balance;
+}
+
+h1 {
+  font: var(--letra-titulo-tela);
+}
+
+h2 {
+  font: var(--letra-titulo-bloco);
+}
+
+h3 {
+  font: var(--letra-titulo-grupo);
+}
+
+:focus-visible {
+  outline: var(--traco-foco) solid var(--cor-principal);
+  outline-offset: var(--traco-forte);
+}
+
+main {
+  padding: var(--margem-tela);
+}
