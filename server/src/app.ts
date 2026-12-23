@@ -1,6 +1,10 @@
 import { Prisma } from '@prisma/client';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import { HttpError } from './lib/erros';
+import { cabecalhos, recusarOutroSite } from './lib/protecao';
+import { exigirEntrada, exigirSenhaPropria } from './lib/sessao';
+import { publico as entrada, minhaConta } from './modules/entrada/routes';
+import { equipe } from './modules/equipe/routes';
 import { publico as saude } from './modules/saude/routes';
 
 export function tratarErro(e: unknown, req: Request, res: Response, _next: NextFunction): void {
@@ -27,15 +31,21 @@ export function tratarErro(e: unknown, req: Request, res: Response, _next: NextF
     return;
   }
   console.error(`Erro em ${req.method} ${req.originalUrl}:`, e);
-  res.status(500).json({ erro: 'Erro interno' });
+  res.status(500).json({ erro: 'Algo falhou no sistema. Espere um pouco e tente de novo.' });
 }
 
 export function criarApp() {
   const app = express();
+  app.disable('x-powered-by');
   app.set('trust proxy', 1);
-  app.use(express.json({ limit: '1mb' }));
+  app.use(cabecalhos, recusarOutroSite, express.json({ limit: '1mb' }));
 
-  app.use('/api', saude);
+  // Sem entrar, só isto responde.
+  app.use('/api', saude, entrada);
+  app.use('/api', exigirEntrada, minhaConta, exigirSenhaPropria);
+
+  // Módulo novo entra daqui para baixo, e já nasce fechado para quem não entrou.
+  app.use('/api/equipe', equipe);
 
   app.use((_req, res) => {
     res.status(404).json({ erro: 'Rota não encontrada' });

@@ -1,8 +1,6 @@
 import assert from 'node:assert/strict';
-import type { Server } from 'node:http';
-import type { AddressInfo } from 'node:net';
-import { after, before, test } from 'node:test';
-import { criarApp } from '../src/app';
+import { before, test } from 'node:test';
+import { type Sistema, ligar } from './servidor';
 
 // Um endereço de cada módulo do Sistema Mercado que a loja não usa.
 const SEM_USO = [
@@ -32,29 +30,31 @@ const SEM_USO = [
   'veiculos',
 ];
 
-let servidor: Server;
-let api: string;
+let pedir: Sistema['pedir'];
+let cookie: string;
 
 before(async () => {
-  servidor = criarApp().listen(0);
-  await new Promise((pronto) => servidor.once('listening', pronto));
-  api = `http://127.0.0.1:${(servidor.address() as AddressInfo).port}/api`;
+  const sistema = await ligar();
+  pedir = sistema.pedir;
+  ({ cookie } = await sistema.pessoa('Ana'));
 });
 
-after(() => servidor.close());
-
 test('o servidor responde que está ligado', async () => {
-  const resposta = await fetch(`${api}/saude`);
+  const { status, corpo } = await pedir('GET', '/saude');
 
-  assert.equal(resposta.status, 200);
-  assert.deepEqual(await resposta.json(), { ok: true });
+  assert.deepEqual([status, corpo], [200, { ok: true }]);
 });
 
 for (const rota of SEM_USO) {
-  test(`/api/${rota} não existe`, async () => {
-    const resposta = await fetch(`${api}/${rota}`);
+  test(`/api/${rota} não existe, nem para quem entrou`, async () => {
+    const { status, corpo } = await pedir('GET', `/${rota}`, undefined, { Cookie: cookie });
 
-    assert.equal(resposta.status, 404);
-    assert.deepEqual(await resposta.json(), { erro: 'Rota não encontrada' });
+    assert.deepEqual([status, corpo], [404, { erro: 'Rota não encontrada' }]);
   });
 }
+
+test('sem entrar, nem dá para saber o que existe', async () => {
+  const { status, corpo } = await pedir('GET', '/qualquer-coisa');
+
+  assert.deepEqual([status, corpo], [401, { erro: 'Entre para continuar.' }]);
+});

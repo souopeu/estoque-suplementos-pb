@@ -31,7 +31,7 @@ test('erro inesperado vira 500 sem contar o motivo para a tela', (t: TestContext
 
   const resposta = respostaPara(new Error('senha do banco errada'));
 
-  assert.deepEqual(resposta, { status: 500, corpo: { erro: 'Erro interno' } });
+  assert.deepEqual(resposta, { status: 500, corpo: { erro: 'Algo falhou no sistema. Espere um pouco e tente de novo.' } });
   assert.equal(registro.mock.callCount(), 1);
 });
 

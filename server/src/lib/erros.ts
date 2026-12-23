@@ -31,7 +31,12 @@ export function idParam(req: Request, nome?: string): number {
 export function validar<T>(schema: z.ZodType<T>, dados: unknown): T {
   const resultado = schema.safeParse(dados);
   if (!resultado.success) {
-    throw new HttpError(400, 'Dados inválidos', resultado.error.issues);
+    throw new HttpError(400, 'Dados inválidos', z.flattenError(resultado.error).fieldErrors);
   }
   return resultado.data;
+}
+
+/** Recusa que a tela mostra embaixo do campo, no mesmo formato de `validar`. */
+export function recusarCampo(campo: string, mensagem: string, status = 400): never {
+  throw new HttpError(status, 'Dados inválidos', { [campo]: [mensagem] });
 }

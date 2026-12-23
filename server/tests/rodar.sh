@@ -1,17 +1,16 @@
 #!/bin/sh
 # npm test            roda tudo e exige 80% de cobertura
-# npm test -- banco   roda só tests/banco.test.ts, ou o de mesmo nome em client/tests
+# npm test -- banco   roda só banco.test.ts, daqui e de client/tests, onde houver
 #
 # Cada arquivo de teste copia o banco "modelo", montado aqui pelas migrações de verdade.
 # As cópias ficam até a próxima vez, para dar para olhar o que falhou.
 set -e
 cd "$(dirname "$0")/.."
 export CHECKPOINT_DISABLE=1
+export SEGREDO_SESSAO=$(node -p 'crypto.randomBytes(32).toString("hex")')
 
-# O teste das telas não usa o banco.
-if [ -f "../client/tests/$1.test.ts" ]; then
-  exec node --test "../client/tests/$1.test.ts"
-fi
+# Estes não usam o banco.
+case "$1" in pecas | tokens) exec node --test "../client/tests/$1.test.ts" ;; esac
 
 docker compose up --detach --wait
 docker compose exec -T banco psql -qU dono postgres <<'SQL'
@@ -24,7 +23,7 @@ prisma migrate diff --exit-code --from-url "$modelo" --to-schema-datamodel prism
 docker compose exec -T banco psql -qU dono -c 'ALTER ROLE app LOGIN' postgres
 
 if [ -n "$1" ]; then
-  exec node --import tsx --test "tests/$1.test.ts"
+  exec node --import tsx --test $(ls "tests/$1.test.ts" "../client/tests/$1.test.ts" 2>/dev/null)
 fi
 exec node --import tsx --test \
   --experimental-test-coverage --test-coverage-include='src/**' \

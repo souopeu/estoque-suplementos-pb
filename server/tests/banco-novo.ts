@@ -1,8 +1,8 @@
 import { randomBytes } from 'node:crypto';
-import { after } from 'node:test';
 import { PrismaClient } from '@prisma/client';
 
-const endereco = (usuario: string, banco: string) => `postgresql://${usuario}@127.0.0.1:5436/${banco}`;
+// Com o computador ocupado, o Docker leva mais que os 5 segundos de costume para atender.
+const endereco = (usuario: string, banco: string) => `postgresql://${usuario}@127.0.0.1:5436/${banco}?connect_timeout=30&pool_timeout=30`;
 
 // Um banco vazio só para o arquivo de teste que chamou. "app" é o usuário do sistema; "dono", o que cria as tabelas.
 export async function bancoNovo() {
@@ -13,6 +13,5 @@ export async function bancoNovo() {
 
   const app = new PrismaClient({ datasourceUrl: endereco('app', nome) });
   const dono = new PrismaClient({ datasourceUrl: endereco('dono', nome) });
-  after(() => Promise.all([app.$disconnect(), dono.$disconnect()]));
-  return { app, dono };
+  return { app, dono, endereco: endereco('app', nome) };
 }

@@ -2,7 +2,8 @@
   "name": "estoque-server",
   "private": true,
   "scripts": {
-    "dev": "PORT=3080 tsx watch src/server.ts",
+    "dev": "sh ligar.sh",
+    "acesso": "tsx --env-file-if-exists=.env src/acesso.ts",
     "start": "tsx src/server.ts",
     "test": "sh tests/rodar.sh",
     "postinstall": "prisma generate"
