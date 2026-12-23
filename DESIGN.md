@@ -350,7 +350,7 @@ As medidas e o comportamento das peças seguem o Mística, da Telefónica. As co
 - De `quebra-colunas` a `quebra-tabela`, a lista do Estoque esconde Custo e Lucro, para a ficha caber ao lado. O custo continua na ficha.
 - Até `quebra-celular`, uma coluna só e uma barra embaixo com Início, Vender, Estoque, Caixa e Mais. Lista e detalhe se alternam no mesmo lugar, com "Voltar para a lista".
 - No celular, o botão principal da venda e da contagem fica preso embaixo, sempre à vista, e nunca cobre o campo que a pessoa está preenchendo. Enquanto ela escolhe os produtos, o total e "Receber" dividem uma linha.
-- No celular, a tabela vira lista: nome à esquerda; à direita, o valor principal em cima e o segundo embaixo, com a unidade em palavra ("10 na loja").
+- No celular, a tabela vira lista: nome à esquerda; à direita, o valor principal em cima e o segundo embaixo, com a unidade em palavra ("10 na loja"). A lista tem a mesma forma: a validade em cima e a quantidade embaixo.
 - Filtros quebram a linha. Só as marcas da contagem rolam de lado, com a escolhida inteira à vista. As abas cabem sem rolar.
 - Botão, campo e passo têm `alvo` ou mais de altura. Nada que se toca tem menos de `alvo-minimo`.
 - Toda tela é vista em 1366, 390 e 360 px de largura, e nada pode cortar nem encostar entre 360 e 1920 px, com e sem a barra de rolagem do Windows.

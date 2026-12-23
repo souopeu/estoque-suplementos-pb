@@ -1,0 +1,150 @@
+/* Só a tela rola: o menu e a barra ficam parados. */
+.estrutura {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / var(--menu-lateral) minmax(0, 1fr);
+  height: 100dvh;
+}
+
+.estrutura > .menu {
+  grid-area: 2 / 1;
+}
+
+.estrutura > main {
+  position: relative;
+  grid-area: 2 / 2;
+  overflow: auto;
+  scroll-padding: var(--e2);
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e5);
+  overflow: auto;
+  padding: var(--e4) var(--e3);
+  background: var(--cor-menu);
+  color: var(--cor-papel);
+}
+
+.menu > img {
+  height: calc(2 * var(--controle));
+  margin: 0 auto;
+}
+
+.menu > nav {
+  display: grid;
+  flex: 1 0 auto;
+  align-content: start;
+  gap: var(--e1);
+}
+
+.menu > nav > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--controle);
+  padding: 0 var(--e4);
+  border-radius: var(--canto-g);
+  color: var(--cor-menu-texto);
+  font: var(--letra-rotulo);
+  text-decoration: none;
+  transition: background-color var(--troca-de-estado);
+}
+
+.menu > nav > a:hover {
+  background: var(--cor-menu-passar);
+}
+
+.menu > nav > [aria-current] {
+  background: var(--cor-papel);
+  color: var(--cor-principal);
+}
+
+.menu :focus-visible {
+  outline-color: var(--cor-destaque);
+}
+
+.menu > .pessoa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--e3);
+  padding-top: var(--e3);
+  border-top: var(--traco) solid var(--cor-menu-passar);
+}
+
+.menu > .pessoa > .link {
+  color: var(--cor-menu-texto);
+  font: var(--letra-detalhe-forte);
+}
+
+.barra {
+  display: none;
+}
+
+@media (max-width: 1020px) {
+  .estrutura {
+    grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  }
+
+  .estrutura > main {
+    grid-area: 3 / 1;
+  }
+
+  .estrutura > .barra {
+    grid-area: 4 / 1;
+  }
+
+  .menu {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--e2) var(--e4);
+  }
+
+  .menu > img {
+    height: var(--alvo);
+    margin: 0;
+  }
+
+  .menu > nav {
+    display: none;
+  }
+
+  .menu > .pessoa {
+    justify-content: flex-end;
+    padding: 0;
+    border: 0;
+  }
+
+  .barra {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: var(--traco) solid var(--cor-linha);
+    background: var(--cor-papel);
+  }
+
+  .barra > a {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: var(--controle-grande);
+    border-top: var(--traco-foco) solid transparent;
+    color: var(--cor-texto-fraco);
+    font: var(--letra-detalhe-forte);
+    text-decoration: none;
+  }
+
+  .barra > [aria-current] {
+    border-color: var(--cor-principal);
+    color: var(--cor-principal);
+  }
+
+  .barra .contador {
+    position: absolute;
+    top: 0;
+    left: calc(50% + var(--e4));
+  }
+}

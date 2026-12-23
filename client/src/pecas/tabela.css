@@ -1,0 +1,128 @@
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabela th {
+  padding: var(--e4) var(--e3) var(--e2);
+  color: var(--cor-texto-fraco);
+  font: var(--letra-detalhe-forte);
+  text-align: left;
+}
+
+.tabela td {
+  height: var(--controle-grande);
+  padding: var(--e3);
+  border-top: var(--traco) solid var(--cor-linha);
+}
+
+/* Com `:where`, a lista do celular consegue tirar esta margem. */
+.tabela tr > :where(:first-child) {
+  padding-left: var(--e4);
+}
+
+.tabela tr > :where(:last-child) {
+  padding-right: var(--e4);
+}
+
+.tabela .numero {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tabela .numero > .carregando {
+  margin-left: auto;
+}
+
+.tabela button {
+  display: block;
+  width: 100%;
+  min-height: var(--alvo-minimo);
+  border-radius: var(--canto-m);
+}
+
+.tabela.escolhe > tbody > tr {
+  cursor: pointer;
+  transition: background-color var(--troca-de-estado);
+}
+
+.tabela.escolhe > tbody > tr:hover {
+  background: var(--cor-passar);
+}
+
+.tabela.escolhe > tbody > tr.escolhida {
+  background: var(--cor-principal-suave);
+}
+
+.unidade {
+  display: none;
+}
+
+@media (max-width: 1020px) {
+  .vira-lista,
+  .vira-lista > tbody {
+    display: block;
+  }
+
+  .vira-lista > thead,
+  .vira-lista td:not([data-celular]) {
+    display: none;
+  }
+
+  .vira-lista > tbody > tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--e3);
+    align-items: center;
+    padding: var(--e3) var(--e4);
+  }
+
+  .vira-lista > tbody > tr + tr {
+    border-top: var(--traco) solid var(--cor-linha);
+  }
+
+  .vira-lista > tbody > tr > td {
+    height: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .vira-lista [data-celular='nome'] {
+    grid-area: 1 / 1;
+  }
+
+  .vira-lista tr:not(:has([data-celular='abaixo'])) > [data-celular='nome'] {
+    grid-row: 1 / 3;
+  }
+
+  .vira-lista [data-celular='abaixo'] {
+    grid-area: 2 / 1;
+    color: var(--cor-texto-fraco);
+    font: var(--letra-detalhe);
+  }
+
+  /* Um encosta no outro, no meio da linha, mesmo que o nome ocupe três. */
+  .vira-lista [data-celular='valor'] {
+    grid-area: 1 / 2;
+    align-self: end;
+    font: var(--letra-preco);
+  }
+
+  .vira-lista [data-celular='segundo'] {
+    grid-area: 2 / 2;
+    align-self: start;
+  }
+
+  .vira-lista [data-celular='segundo'] > b {
+    font-weight: inherit;
+  }
+
+  .vira-lista .unidade {
+    display: inline;
+  }
+
+  .vira-lista .numero > .carregando {
+    width: var(--botao-minimo);
+    margin: var(--e1) 0;
+  }
+}

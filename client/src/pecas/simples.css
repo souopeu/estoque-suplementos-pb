@@ -1,0 +1,73 @@
+/* As peças que são só uma classe. */
+
+.bloco {
+  display: grid;
+  align-content: start;
+  gap: var(--e3);
+  min-width: 0;
+  padding: var(--margem-bloco);
+  border: var(--traco) solid var(--cor-linha);
+  border-radius: var(--canto-gg);
+  background: var(--cor-papel);
+}
+
+/* Lista e tabela vão até a beira, e o canto do bloco corta a linha escolhida. Só rola de lado com a letra do aparelho aumentada. */
+.bloco:has(> .grupo, > .lista, > .tabela) {
+  gap: 0;
+  padding: 0;
+  overflow: auto hidden;
+}
+
+.link {
+  display: inline-block;
+  min-height: var(--alvo-minimo);
+  color: var(--cor-principal);
+  font: var(--letra-rotulo);
+  text-decoration: underline;
+}
+
+.etiqueta {
+  display: inline-block;
+  padding: var(--e1) var(--e2);
+  border-radius: var(--canto-p);
+  background: var(--cor-principal-suave);
+  color: var(--cor-principal);
+  font: var(--letra-detalhe-forte);
+  white-space: nowrap;
+}
+
+.etiqueta.atencao {
+  background: var(--cor-atencao-fundo);
+  color: var(--cor-atencao);
+}
+
+.etiqueta.perigo {
+  background: var(--cor-perigo-fundo);
+  color: var(--cor-perigo);
+}
+
+.contador {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--e5);
+  min-height: var(--e5);
+  padding: 0 var(--e1);
+  border-radius: var(--canto-cheio);
+  background: var(--cor-destaque);
+  color: var(--cor-sobre-destaque);
+  font: var(--letra-detalhe-forte);
+}
+
+.carregando {
+  display: block;
+  width: 60%;
+  height: var(--e4);
+  border-radius: var(--canto-p);
+  background: var(--cor-linha);
+}
+
+.vazio {
+  padding: var(--e5);
+  color: var(--cor-texto-fraco);
+  text-align: center;
+}

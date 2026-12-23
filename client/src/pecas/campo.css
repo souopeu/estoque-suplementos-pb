@@ -1,0 +1,82 @@
+.campo > label {
+  display: block;
+  margin-bottom: var(--e1);
+  font: var(--letra-rotulo);
+}
+
+.campo > input,
+.campo > select {
+  width: 100%;
+  min-height: var(--controle);
+  padding: 0 var(--e4);
+  border: var(--traco) solid var(--cor-borda);
+  border-radius: var(--canto-g);
+  background: var(--cor-papel);
+  color: var(--cor-texto);
+  font: var(--letra-campo);
+  transition: border-color var(--troca-de-estado);
+}
+
+.campo.forte > input {
+  min-height: var(--controle-grande);
+  font: var(--letra-campo-forte);
+}
+
+.campo.busca > input {
+  min-height: var(--controle-maior);
+  padding: 0 var(--e5);
+  font: var(--letra-busca);
+}
+
+/* A seta do navegador fica colada na beira. Esta guarda a margem do campo. */
+.campo:has(> select) {
+  display: grid;
+}
+
+.campo > select {
+  grid-area: 2 / 1;
+  appearance: none;
+  padding-right: calc(var(--e4) + var(--e5));
+}
+
+.campo:has(> select)::after {
+  content: '';
+  grid-area: 2 / 1;
+  place-self: center end;
+  width: var(--e2);
+  height: var(--e2);
+  margin-right: var(--e5);
+  border: solid var(--cor-texto);
+  border-width: 0 var(--traco-forte) var(--traco-forte) 0;
+  transform: translateY(-25%) rotate(45deg);
+  pointer-events: none;
+}
+
+.campo > ::placeholder {
+  color: var(--cor-texto-fraco);
+  opacity: 1;
+}
+
+.campo > [aria-invalid='true'] {
+  border-color: var(--cor-perigo);
+}
+
+/* O contorno do foco cobre o do campo: juntos têm só `traco-forte`. */
+.campo > :focus {
+  outline: var(--traco-forte) solid var(--cor-principal);
+  outline-offset: calc(-1 * var(--traco));
+}
+
+.campo > :disabled {
+  border-color: transparent;
+  background: var(--cor-linha);
+  color: var(--cor-desligado);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.campo > p {
+  margin-top: var(--e1);
+  color: var(--cor-perigo);
+  font: var(--letra-rotulo);
+}

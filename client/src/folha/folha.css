@@ -1,0 +1,45 @@
+.folha,
+.peca {
+  display: grid;
+  gap: var(--e4);
+}
+
+.estados {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--coluna-resumo)), 1fr));
+  gap: var(--e5) var(--e4);
+}
+
+.estados > figure {
+  display: grid;
+  gap: var(--e2);
+  align-content: start;
+  min-width: 0;
+}
+
+.estados > .largo {
+  grid-column: 1 / -1;
+}
+
+.estados > figure > .botao,
+.estados > figure > .link,
+.estados > figure > .passo {
+  justify-self: start;
+}
+
+.estados > figure > .botao.grande {
+  justify-self: stretch;
+}
+
+figcaption {
+  color: var(--cor-texto-fraco);
+  font: var(--letra-detalhe-forte);
+}
+
+/* O item do menu só aparece no computador, e o da barra só no celular, que não tem mouse. */
+@media (max-width: 1020px) {
+  figure > .menu,
+  .estados > figure:has(> .menu .com-mouse) {
+    display: none;
+  }
+}

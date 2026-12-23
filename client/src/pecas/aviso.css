@@ -1,0 +1,28 @@
+.aviso {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e3);
+  padding: var(--e4);
+  border-radius: var(--canto-g);
+  background: var(--cor-principal-suave);
+  color: var(--cor-texto);
+  font: var(--letra-texto);
+}
+
+.aviso.atencao {
+  background: var(--cor-atencao-fundo);
+  color: var(--cor-atencao);
+}
+
+.aviso.perigo {
+  background: var(--cor-perigo-fundo);
+  color: var(--cor-perigo);
+}
+
+@media (max-width: 1020px) {
+  .aviso {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

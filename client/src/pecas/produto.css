@@ -1,0 +1,44 @@
+.produto {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+}
+
+/* Com a letra do aparelho aumentada, a palavra que não cabe na tabela parte em vez de invadir o preço. */
+.produto > :last-child {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.produto b > small {
+  font: var(--letra-detalhe-forte);
+}
+
+.produto b + small {
+  display: block;
+}
+
+/* Sem foto, fica o lugar dela. */
+.foto {
+  display: grid;
+  flex: none;
+  place-items: end center;
+  width: var(--foto-linha-largura);
+  height: var(--foto-linha-altura);
+  overflow: hidden;
+  border-radius: var(--canto-m);
+  background: var(--cor-linha);
+}
+
+.foto > img {
+  width: 100%;
+  height: 92%;
+  object-fit: contain;
+  object-position: bottom;
+}
+
+@media (max-width: 1020px) {
+  .produto {
+    gap: var(--e2);
+  }
+}

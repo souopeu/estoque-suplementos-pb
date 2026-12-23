@@ -2,7 +2,7 @@
 
 Sistema web de estoque, venda no balcão e caixa para uma loja física de suplementos. Abre no navegador do Windows 10, do Mac e do celular, com um estoque só para todos os aparelhos.
 
-**Em construção.** Hoje o servidor liga, o banco tem as 12 tabelas com as travas prontas, e tudo é conferido por testes. As telas ainda não existem.
+**Em construção.** Hoje o servidor liga, o banco tem as 12 tabelas com as travas prontas, e as peças das telas (botão, campo, tabela, menu) existem com todos os estados. Tudo é conferido por testes. As telas vêm agora.
 
 ## Ligar
 
@@ -13,7 +13,7 @@ npm install
 npm run dev
 ```
 
-Depois, abra <http://localhost:5180>. Para rodar os testes: `npm test`.
+Depois, abra <http://localhost:5180>, ou <http://localhost:5180/pecas.html> para ver as peças. Para rodar os testes, com o Google Chrome instalado: `npm test`.
 
 ## Como é feito
 

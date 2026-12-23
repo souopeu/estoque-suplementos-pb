@@ -29,7 +29,7 @@ const css = semComentario(ler(TOKENS));
 const tokens = new Map(
   [...(/:root \{([^}]*)\}/.exec(css)?.[1] ?? '').matchAll(/--([\w-]+): ([^;]+);/g)].map(([, nome, valor]) => [nome, valor]),
 );
-const telas = globSync('client/{index.html,src/**/*.{css,ts,tsx}}', { cwd: raiz }).filter((arquivo) => arquivo !== TOKENS);
+const telas = globSync('client/{*.html,src/**/*.{css,ts,tsx}}', { cwd: raiz }).filter((arquivo) => arquivo !== TOKENS);
 
 /** Os nomes logo abaixo de um grupo do manual: "rounded" → p, m, g… */
 const nomes = (grupo: string) => [
@@ -74,10 +74,16 @@ test('as letras têm peso, tamanho, entrelinha e família do manual', () => {
   }
 });
 
-test('cantos, espaços e movimento são os do manual', () => {
+test('cantos, espaços, fotos e movimento são os do manual', () => {
   for (const nome of nomes('rounded')) conferirMedida(nome, valorDe(`canto-${nome}`), manual.get(`rounded.${nome}`)!);
   for (const nome of nomes('spacing').filter((n) => !/^(sm|md|quebra-.+)$/.test(n))) {
     conferirMedida(nome, valorDe(nome), manual.get(`spacing.${nome}`)!, manual.get(`spacing.sm.${nome}`));
+  }
+  const fotos = [...tokens].filter(([nome]) => nome.startsWith('foto-'));
+  assert.ok(fotos.length > 0, 'não achei as medidas das fotos');
+  for (const [nome, valor] of fotos) {
+    const lado = nome.endsWith('largura') ? 'width' : 'height';
+    conferirMedida(nome, valor, manual.get(`components.${nome.replace(/-(largura|altura)$/, '')}.${lado}`)!);
   }
   const troca = (campo: string) => manual.get(`motion.troca-de-estado.${campo}`);
   assert.equal(valorDe('troca-de-estado'), `${troca('duration')} ${troca('timingFunction')}`);

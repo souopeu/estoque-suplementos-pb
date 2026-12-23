@@ -1,0 +1,12 @@
+.sem-internet {
+  grid-column: 1 / -1;
+}
+
+.sem-internet > span {
+  display: block;
+  padding: var(--e2) var(--e4);
+  background: var(--cor-perigo);
+  color: var(--cor-papel);
+  font: var(--letra-rotulo);
+  text-align: center;
+}

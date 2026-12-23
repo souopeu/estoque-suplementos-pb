@@ -1,0 +1,20 @@
+.recado {
+  position: fixed;
+  bottom: var(--e5);
+  left: 50%;
+  width: max-content;
+  max-width: min(100% - 2 * var(--margem-tela), var(--coluna-estreita));
+  padding: var(--e4);
+  border-radius: var(--canto-g);
+  background: var(--cor-texto);
+  color: var(--cor-papel);
+  font: var(--letra-texto);
+  transform: translateX(-50%);
+}
+
+/* Acima da barra do celular. */
+@media (max-width: 1020px) {
+  .recado {
+    bottom: calc(var(--controle-grande) + var(--e4) + env(safe-area-inset-bottom));
+  }
+}

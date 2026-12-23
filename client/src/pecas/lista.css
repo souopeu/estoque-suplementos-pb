@@ -1,0 +1,93 @@
+.lista > li,
+.lista .direita {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+}
+
+.lista > li {
+  min-height: var(--controle-grande);
+  padding: var(--e3) var(--e4);
+}
+
+.lista > li + li {
+  border-top: var(--traco) solid var(--cor-linha);
+}
+
+.lista > li > :first-child:not(.carregando) {
+  flex: 1;
+}
+
+.lista .carregando {
+  margin-right: auto;
+}
+
+/* Divide a lista: "Vencidos", "Até 30 dias". Vai antes de cada `Lista`, dentro do bloco. */
+.grupo {
+  padding: var(--e2) var(--e4);
+  border-bottom: var(--traco) solid var(--cor-linha);
+  background: var(--cor-passar);
+  color: var(--cor-texto-fraco);
+}
+
+.lista + .grupo,
+.vazio + .grupo {
+  border-top: var(--traco) solid var(--cor-linha);
+}
+
+/* "Nenhum.": a divisão vazia ocupa só uma linha. */
+.grupo + .vazio {
+  padding: var(--e2) var(--e4);
+  text-align: left;
+}
+
+/* Nome de um lado e valor do outro: <dl class="contas"><div><dt/><dd/></div></dl> */
+.contas > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e3);
+  padding: var(--e2) 0;
+}
+
+.contas > div + div {
+  border-top: var(--traco) solid var(--cor-linha);
+}
+
+.contas small {
+  display: block;
+}
+
+.contas dd {
+  font: var(--letra-texto-forte);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.contas > div.total {
+  border-top: var(--traco-forte) solid var(--cor-texto);
+}
+
+.contas > .total > * {
+  font: var(--letra-texto-forte);
+  font-size: var(--tamanho-3);
+}
+
+/* Como a tabela no celular: assim o nome tem lugar para as palavras compridas. Se nem assim couber, a direita desce. */
+@media (max-width: 1020px) {
+  .lista > li {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: var(--e2);
+  }
+
+  .lista > li > :first-child:not(.carregando) {
+    min-width: min-content;
+  }
+
+  .lista .direita {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--e2);
+  }
+}

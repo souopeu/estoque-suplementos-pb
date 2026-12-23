@@ -1,0 +1,36 @@
+/* Cabem numa linha. Só quebram em duas quando a pessoa aumenta a letra do aparelho. */
+.abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--e2);
+  border-bottom: var(--traco) solid var(--cor-linha);
+}
+
+.abas > a {
+  display: grid;
+  place-items: center;
+  min-height: var(--controle);
+  padding: 0 var(--e4);
+  border-bottom: var(--traco-forte) solid transparent;
+  color: var(--cor-texto-fraco);
+  font: var(--letra-aba);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color var(--troca-de-estado);
+}
+
+.abas > [aria-current] {
+  border-color: var(--cor-principal);
+  color: var(--cor-principal);
+}
+
+@media (max-width: 1020px) {
+  .abas {
+    column-gap: 0;
+  }
+
+  .abas > a {
+    flex: 1 0 auto;
+    padding: 0 var(--e1);
+  }
+}

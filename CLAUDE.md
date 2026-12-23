@@ -12,13 +12,13 @@ Nunca entra aqui: preço, custo, quantidade, foto ou planilha da loja; nome, e-m
 
 | Para | Comando |
 |---|---|
-| Ligar (<http://localhost:5180>) | `npm run dev` |
+| Ligar (<http://localhost:5180>; peças das telas em `/pecas.html`) | `npm run dev` |
 | Testar tudo, com 80% de cobertura | `npm test` |
-| Testar um arquivo (`server/tests/banco.test.ts`) | `npm test -- banco` |
+| Testar um arquivo (`server/tests/banco.test.ts` ou `client/tests/pecas.test.ts`) | `npm test -- banco` ou `npm test -- pecas` |
 | Lint e tipos | `npm run lint` e `npm run tipos` |
 | Montar as telas | `npm run build` |
 
-Os testes precisam do Docker ligado: eles sobem um PostgreSQL na porta 5436, só para este computador.
+Os testes precisam do Docker ligado, porque sobem um PostgreSQL na porta 5436, só para este computador, e do Google Chrome instalado, onde abrem as telas. Os de um arquivo de `client/tests/` não usam o Docker.
 
 **Publicar:** `git push`. O GitHub repete tudo e reprova se algo falhar (`.github/workflows/conferir.yml`). A publicação na nuvem ainda não existe.
 
@@ -43,8 +43,10 @@ Os testes precisam do Docker ligado: eles sobem um PostgreSQL na porta 5436, só
 `DESIGN.md` é o manual de estilo: cores, letras, espaços, peças e palavras. Toda tela segue o que está lá.
 
 - Os valores do manual ficam em `client/src/estilo/tokens.css`. Na tela, use sempre o nome: `var(--cor-principal)`, `font: var(--letra-texto)`.
-- `npm test -- tokens` compara os dois e reprova cor, tamanho ou tempo escrito direto na tela. Ele não precisa do Docker.
+- `npm test -- tokens` compara os dois e reprova cor, tamanho ou tempo escrito direto na tela.
 - Se faltar um valor, pergunte ao dono em vez de inventar.
+- As peças ficam em `client/src/pecas/`, cada uma com o `.css` ao lado, sem Tailwind nem biblioteca de peças. Antes de criar uma, veja em `/pecas.html` se ela já existe. Peça nova entra nessa página com todos os estados.
+- Teste de tela usa `client/tests/navegador.ts`: `abrir` reprova se o navegador der erro ou aviso, `defeitosEmTodaLargura` acha o que corta, encosta, parte a palavra, fica pequeno ou apagado de 360 a 1920 px, e `percorrerComTab` confere o teclado. O modelo é `pecas.test.ts`.
 
 ## Servidor
 
